@@ -19,7 +19,12 @@ jobs:
         with:
           ref: main
       - name: Apply graphics and street-detail patch
-        run: python scripts/upgrade_salim_street.py
+        run: |
+          if grep -q "antialias:true" index.html && grep -q "const storefront=o.sh" index.html; then
+            echo "The upgrade is already present in the feature branch."
+          else
+            python scripts/upgrade_salim_street.py
+          fi
       - name: Commit upgraded game
         run: |
           git config user.name "github-actions[bot]"
