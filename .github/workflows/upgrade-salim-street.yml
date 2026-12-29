@@ -3,7 +3,7 @@ name: Apply Salim Street ultra upgrade
 on:
   push:
     branches:
-      - graphics-quality-upgrade
+      - main
     paths:
       - .github/workflows/upgrade-salim-street.yml
 
@@ -14,10 +14,10 @@ jobs:
   upgrade:
     runs-on: ubuntu-latest
     steps:
-      - name: Checkout feature branch
+      - name: Checkout main branch
         uses: actions/checkout@v4
         with:
-          ref: graphics-quality-upgrade
+          ref: main
       - name: Apply graphics and street-detail patch
         run: python scripts/upgrade_salim_street.py
       - name: Commit upgraded game
@@ -25,9 +25,10 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add index.html
+          git rm -f scripts/upgrade_salim_street.py .github/workflows/upgrade-salim-street.yml || true
           if git diff --cached --quiet; then
             echo "No changes were necessary."
           else
             git commit -m "Upgrade Salim Street graphics and authentic street design"
-            git push origin graphics-quality-upgrade
+            git push origin main
           fi
